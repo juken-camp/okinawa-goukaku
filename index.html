@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD: 20260716-76 / LOCK-IOS-ZOOM -->
+<!-- BUILD: 20260831-77 / FIX-INAPP-HUB-SCROLL -->
 <meta charset="UTF-8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QB9X0232K7"></script>
@@ -1342,9 +1342,18 @@ html.browser-shell .hub-scroll.has-saved .hub-content{padding-top:calc(16px + va
 .hub-scroll.has-saved .choice-btn{min-height:36px;padding:0 5px;border-radius:9px;font-size:10px;gap:4px;white-space:nowrap}
 .hub-scroll.has-saved .choice-btn svg{width:12px;height:12px}
 
-/* 初回トップは説明込みの全体を、画面の見た目上の中央へ */
-.hub-scroll:not(.has-saved){display:block;padding:0}
-.hub-scroll:not(.has-saved) .hub-content{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:calc(72px + var(--sat)) 0 calc(18px + var(--sab))}
+/* 初回トップは、案内が増えて画面より高くなっても上下を切らない。
+   iOSのアプリ内ブラウザでは、オーバーフローしたflexを中央寄せすると
+   上側が負の位置へ押し出され、下側のスクロール範囲も欠けることがある。 */
+.hub-scroll:not(.has-saved){
+  display:block;padding:0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  scroll-padding-block:calc(16px + var(--sat)) calc(44px + var(--sab))
+}
+.hub-scroll:not(.has-saved) .hub-content{
+  display:flex;flex-direction:column;justify-content:flex-start;
+  min-height:100%;padding:calc(72px + var(--sat)) 0 calc(44px + var(--sab))
+}
 
 /* TIME SCANの上部レール */
 .time-rail .rail-back{border-color:rgba(76,195,255,.28)}
