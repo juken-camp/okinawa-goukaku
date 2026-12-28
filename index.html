@@ -11,7 +11,7 @@
   gtag('js', new Date());
   gtag('config', 'G-QB9X0232K7');
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c111f">
 <script>
 /* テーマは描画前に復元し、切り替え時の一瞬の色ずれを防ぐ。旧BLOOM設定はLIGHTへ移行する。 */
@@ -61,13 +61,13 @@ try{if(["light","bloom"].includes(localStorage.getItem("appThemeV1")))document.d
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260715-63">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-zettai-goukaku.png?v=20260715-63">
 <title>沖縄県立高校入試 合格判定シミュレーター｜内申点・合格ライン・合格可能性</title>
-<meta name="description" content="沖縄県立高校入試の合格可能性を無料で判定。内申点と入試得点から志望校の合格ラインを確認。受験までの残り日数や使える勉強時間も計算できます。">
+<meta name="description" content="沖縄県立高校入試の合格可能性を無料で判定。内申点・偏差値・5教科の合計点から志望校の合格ラインを確認。受験までの残り日数や使える勉強時間も計算できます。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://okinawa-goukaku.jp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="沖縄県立高校入試 合格判定シミュレーター">
 <meta property="og:title" content="沖縄県立高校入試 合格判定シミュレーター｜内申点・合格ライン・合格可能性">
-<meta property="og:description" content="沖縄県立高校入試の合格可能性を無料で判定。内申点と入試得点から志望校の合格ラインを確認。受験までの残り日数や使える勉強時間も計算できます。">
+<meta property="og:description" content="沖縄県立高校入試の合格可能性を無料で判定。内申点・偏差値・5教科の合計点から志望校の合格ラインを確認。受験までの残り日数や使える勉強時間も計算できます。">
 <meta property="og:url" content="https://okinawa-goukaku.jp/">
 <meta property="og:image" content="https://okinawa-goukaku.jp/og-okinawa-goukaku-1200x630.png">
 <meta property="og:image:secure_url" content="https://okinawa-goukaku.jp/og-okinawa-goukaku-1200x630.png">
@@ -80,10 +80,11 @@ try{if(["light","bloom"].includes(localStorage.getItem("appThemeV1")))document.d
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/","applicationCategory":"EducationalApplication","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"},"publisher":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isPartOf":{"@id":"https://okinawa-goukaku.jp/#website"},"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"},"publisher":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"}}
 </script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap');
 
 /* ================================================================
    合格レーダー ─ 夜の管制室
@@ -279,7 +280,7 @@ html[data-theme="light"] .workflow-home{border-color:var(--line);background:rgba
 }
 .scene.active{opacity:1;transform:translateX(0);pointer-events:auto}
 .scene.exit-left{transform:translateX(-28px)}
-.scene-scroll{overflow-y:auto;padding-bottom:calc(96px + var(--sab));-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+.scene-scroll{overflow-y:auto;padding-bottom:calc(96px + var(--sab));-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom}
 
 .eyebrow{
   font-family:var(--num);font-size:10px;font-weight:600;
@@ -977,7 +978,7 @@ html[data-theme="light"] .dock{background:linear-gradient(180deg,transparent,rgb
 
 /* 2つのスキャンを選ぶホーム */
 #sceneTitle{justify-content:flex-start;text-align:left;padding-bottom:0}
-.hub-scroll{width:100%;flex:1;min-height:0;padding:22px 0 calc(34px + var(--sab));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+.hub-scroll{width:100%;flex:1;min-height:0;padding:22px 0 calc(34px + var(--sab));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom}
 .hub-head{text-align:center;margin-bottom:20px;padding:0 2px}
 .hub-kicker{font-family:var(--num);font-size:9px;font-weight:700;letter-spacing:.25em;color:var(--soft);margin-bottom:6px}
 .hub-title{font-size:clamp(22px,6vw,29px);font-weight:900;line-height:1.4;letter-spacing:.02em}
@@ -1133,7 +1134,7 @@ body.goal-welcome-open{overflow:hidden}
 .mission-card.target-only .mission-school-photo{width:54%;height:100%;opacity:.18}
 .mission-card.holding{border-color:var(--ge);transform:scale(.985);box-shadow:0 0 0 3px rgba(255,115,133,.13),0 12px 34px rgba(0,0,0,.25)}
 @keyframes missionCardIn{0%{opacity:0;transform:translateY(-13px) scale(.975)}72%{opacity:1;transform:translateY(3px) scale(1)}100%{opacity:1;transform:none}}
-.mission-open{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:13px;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mission-open{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:13px;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mission-open.without-icon{grid-template-columns:minmax(0,1fr);gap:0}
 .mission-icon{width:46px;height:46px;border:1px solid color-mix(in srgb,var(--mission) 58%,var(--line));border-radius:50%;display:grid;place-items:center;color:var(--mission);background:color-mix(in srgb,var(--mission) 9%,transparent);box-shadow:0 0 16px var(--mission-glow)}
 .mission-icon svg{width:23px;height:23px}
@@ -1579,7 +1580,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .jc-related-links{color:var(--mid);border-top-color:var(--soft)}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"沖縄県立高校入試 合格判定シミュレーター","alternateName":"絶対合格","url":"https://okinawa-goukaku.jp/"}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://okinawa-goukaku.jp/#website","inLanguage":"ja","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/"}
 </script>
 </head>
 <body>
@@ -2263,7 +2264,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <p class="goal-welcome-lead">試験、誕生日、ライブ、旅行、記念日。<strong>好きな予定を入れて大丈夫です。</strong>目標日までの日数と、目標に使える時間を毎日確認できます。</p>
     <div class="goal-welcome-real" aria-label="実際に作成したMY GOALパネルの表示例">
       <div class="goal-welcome-real-label">実際のトップ画面</div>
-      <img class="goal-welcome-real-image" src="goal-examples-real.jpg" alt="志望校パネルと、英検・ライブ・誕生日のMY GOALパネルが並んだ実際のトップ画面">
+      <img class="goal-welcome-real-image" src="goal-examples-real.jpg" width="909" height="1799" loading="lazy" alt="志望校パネルと、英検・ライブ・誕生日のMY GOALパネルが並んだ実際のトップ画面">
     </div>
     <p class="goal-welcome-family">親子でそれぞれの目標を設定して、これからの時間を一緒に話すきっかけにも。</p>
     <div class="goal-welcome-actions">
@@ -2690,15 +2691,6 @@ const SCHOOL_PHOTO_MAP=new Map(SCHOOL_PHOTOS.map(item=>[item.name,item]));
   window.addEventListener("pageshow",sync,{passive:true});
   if(window.visualViewport)window.visualViewport.addEventListener("resize",sync,{passive:true});
   standaloneQuery.addEventListener?.("change",sync);
-})();
-
-/* iOS Safariはviewport指定だけではピンチ操作を許す版があるため、拡大ジェスチャーも明示的に止める。 */
-(function lockSafariPageZoom(){
-  const stopZoom=event=>event.preventDefault();
-  document.addEventListener("gesturestart",stopZoom,{passive:false});
-  document.addEventListener("gesturechange",stopZoom,{passive:false});
-  document.addEventListener("gestureend",stopZoom,{passive:false});
-  document.addEventListener("dblclick",stopZoom,{passive:false});
 })();
 
 let scene=0;               /* 0:hub 1:school 2:naishin 3:dev 4:target result 5:time setup 6:time result */
@@ -3224,11 +3216,12 @@ function animateCountTo(el,target){
 }
 
 function calcNaishin(){
-  let pts=0,cnt=0,sum=0;
-  [1,2,3].forEach(y=>SUBS.forEach(sj=>{const v=grades[y][sj];if(v>0){pts+=v*(ARTS.includes(sj)?1.5:1);cnt++;sum+=v}}));
+  let pts=0,cnt=0,sum=0,missingWeight=0;
+  [1,2,3].forEach(y=>SUBS.forEach(sj=>{const v=grades[y][sj];if(v>0){pts+=v*(ARTS.includes(sj)?1.5:1);cnt++;sum+=v}else missingWeight+=ARTS.includes(sj)?1.5:1}));
   const conf=cnt?Math.round(pts):null;
   let proj=null;
-  if(cnt>0){const m=sum/cnt;let p=0;[1,2,3].forEach(y=>SUBS.forEach(sj=>{const v=grades[y][sj];p+=(v>0?v:m)*(ARTS.includes(sj)?1.5:1)}));proj=Math.min(165,Math.round(p));}
+  // 未入力の平均値を繰り返し加えず、最後に一度だけ割って0.5点の丸め誤差を防ぐ。
+  if(cnt>0)proj=Math.min(165,Math.round((pts*cnt+missingWeight*sum)/cnt));
   animateCountTo(document.getElementById("nmConfirmed"),conf);
   animateCountTo(document.getElementById("nmProjected"),proj);
   const meter=document.getElementById("naishinMeter");
@@ -5108,7 +5101,7 @@ document.querySelectorAll("input[type='number']").forEach(el=>{
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
-    .register("/service-worker.js?build=20260716-76", { updateViaCache: "none" })
+    .register("/service-worker.js?build=20261228-1", { updateViaCache: "none" })
       .catch((error) => console.warn("Service Worker registration failed:", error));
   });
 }

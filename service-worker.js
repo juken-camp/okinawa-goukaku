@@ -1,7 +1,7 @@
-const CACHE_VERSION = "okinawa-goukaku-pwa-v2";
+const CACHE_VERSION = "okinawa-goukaku-pwa-v4";
 const APP_SHELL = [
-  "/",
   "/index.html",
+  "/privacy.html",
   "/manifest.webmanifest",
   "/icon-192.png",
   "/icon-512.png",
@@ -34,7 +34,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_VERSION)
+            .filter((key) => key.startsWith("okinawa-goukaku-pwa-") && key !== CACHE_VERSION)
             .map((key) => caches.delete(key))
         )
       )
@@ -51,21 +51,23 @@ self.addEventListener("fetch", (event) => {
 
   // HTML/navigation: network first, cached page as offline fallback.
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put("/index.html", copy));
-          return response;
-        })
-        .catch(async () => {
-          return (
-            (await caches.match(request)) ||
-            (await caches.match("/index.html")) ||
-            (await caches.match("/"))
-          );
-        })
-    );
+    const path = url.pathname === "/" ? "/index.html" : url.pathname;
+    if (path !== "/index.html" && path !== "/privacy.html") return;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      let response;
+      try {
+        response = await fetch(request);
+      } catch (error) {
+        const saved = await cache.match(path);
+        if (saved) return saved;
+        throw error;
+      }
+      if (response.ok && !response.redirected && response.headers.get("content-type")?.includes("text/html")) {
+        await cache.put(path, response.clone()).catch(() => {});
+      }
+      return response;
+    })());
     return;
   }
 
