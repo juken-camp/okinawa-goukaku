@@ -279,9 +279,14 @@ function updateLive() {
   });
   return !error;
 }
+// 通常の計算ボタンと、「戻る」で入力を編集した後の「進む」で同じ検証を行う。
+export function validateTimeSetup() {
+  return Boolean(m) && updateLive();
+}
 function validTime() {
   return (
-    updateLive() && (allHours() || ($('#resultMinutes').value !== '' && $('#resultMinutes').validity.valid))
+    validateTimeSetup() &&
+    (allHours() || ($('#resultMinutes').value !== '' && $('#resultMinutes').validity.valid))
   );
 }
 
@@ -466,7 +471,7 @@ export function initTime(navigate) {
     updateLive();
   };
   $('#timeDockBtn').onclick = () => {
-    if (!updateLive()) return;
+    if (!validateTimeSetup()) return;
     scan('time', () => {
       track('time_result');
       go('timeResult', { newResult: true });

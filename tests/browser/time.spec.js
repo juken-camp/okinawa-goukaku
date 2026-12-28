@@ -176,3 +176,31 @@ test('複数の目標は日付順にまとめ、管理から終了した項目�
   expect((await read(timeKey)).map((item) => item.goalName)).not.toContain('終了した目標');
   await expect(loc('#moreSaved')).toContainText('2件');
 });
+
+test('時間を修正してから「進む」を使っても、範囲外の入力で前の合計を再表示しない', async ({ page, app }) => {
+  const { click, fill, scene, loc, read } = app;
+  const field = '#timeInputs input[type=number]';
+  await click('#startTime');
+  await click('#timeDockBtn');
+  await scene('timeResult');
+  await expect(loc('#trTotalHours')).toHaveText('130');
+  await page.goBack();
+  await scene('timeSetup');
+  await fill(field, 30);
+  await expect(loc('#timeDockBtn')).toBeDisabled();
+  await page.goForward();
+  // ブラウザの履歴も入力画面の位置に戻す。値は消さず、修正できる状態にする。
+  await expect.poll(() => page.evaluate(() => history.state.depth)).toBe(1);
+  await scene('timeSetup');
+  await expect(loc(field)).toHaveValue('30');
+  await expect(loc('#timeDockLock')).toContainText('0〜24');
+  await expect(loc('#sceneTimeResult')).toBeHidden();
+  expect(await read(timeKey)).toBeNull();
+  await fill(field, 1);
+  await page.goForward();
+  await scene('timeResult');
+  await expect(loc('#trTotalHours')).toHaveText('65');
+  await click('#saveTime');
+  await scene('home');
+  expect((await read(timeKey))[0].timeValues.average).toBe(1);
+});

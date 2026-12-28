@@ -35,7 +35,7 @@ import {
   hasSchool,
   clearTarget,
 } from './target.js';
-import { initTime, enterTime, startTime, timeMissions, deleteTime } from './time.js';
+import { initTime, enterTime, startTime, timeMissions, deleteTime, validateTimeSetup } from './time.js';
 
 function showCountdown() {
   const now = today();
@@ -239,6 +239,11 @@ window.addEventListener('popstate', (e) => {
   const i = e.state?.boot === boot ? e.state.depth : 0;
   depth = views[i] ? i : 0;
   if (!depth) views.length = 1;
+  // 範囲外の入力に対して古い結果を描画しない。履歴も入力画面へ戻す。
+  if (views[depth].name === 'timeResult' && !validateTimeSetup()) {
+    history.back();
+    return;
+  }
   show(views[depth]);
 });
 

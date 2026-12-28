@@ -232,3 +232,25 @@ test('計測タグを使えなくても判定と時間計算は続けられる',
   await scene('result');
   await expect(loc('#rLetter')).toHaveText('C');
 });
+
+test('共用端末で保存せずホームに戻った後は、進む操作や次の判定で前の成績が再表示されない', async ({
+  page,
+  app,
+}) => {
+  const { judge, click, scene, loc, read, choose } = app;
+  await judge();
+  await click('#targetSaveSkip');
+  await scene('home');
+  expect(await read(targetKey)).toBeNull();
+  for (let i = 0; i < 4; i++) {
+    await page.goForward();
+    await scene('home');
+    await expect(loc('#sceneResult')).toBeHidden();
+    await expect(loc('#saved')).toBeHidden();
+  }
+  await choose('shuri-f', 'しゅり');
+  await expect(loc('#naishinInput')).toHaveValue('');
+  await click('#nextDev');
+  await expect(loc('#devInput')).toHaveValue('');
+  await expect(loc('#scoreInput')).toHaveValue('');
+});
