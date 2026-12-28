@@ -1,4 +1,4 @@
-const CACHE_VERSION = "okinawa-goukaku-pwa-v5";
+const CACHE_VERSION = "okinawa-goukaku-pwa-v6";
 const APP_SHELL = [
   "/index.html",
   "/privacy.html",

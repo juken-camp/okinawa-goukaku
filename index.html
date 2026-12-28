@@ -4,12 +4,31 @@
 <!-- BUILD: 20260831-77 / FIX-INAPP-HUB-SCROLL -->
 <meta charset="UTF-8">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QB9X0232K7"></script>
 <script>
+// 検証環境・オフライン版から本番の計測先へデータを送らない。
+(() => {
+  if (location.hostname !== 'okinawa-goukaku.jp' || location.protocol !== 'https:') return;
+  const id = 'G-QB9X0232K7';
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QB9X0232K7');
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  let referrer = '';
+  try {
+    if (document.referrer) referrer = new URL(document.referrer).origin + '/';
+  } catch {}
+  window.gtag('config', id, {
+    page_location: location.origin + location.pathname,
+    page_referrer: referrer,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(script);
+})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c111f">
@@ -80,7 +99,7 @@ try{if(["light","bloom"].includes(localStorage.getItem("appThemeV1")))document.d
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","featureList":["沖縄県立高校59校の学校・学科検索","内申点の計算（165点満点）","志望校別の合格判定","入試までの残り日数と勉強時間の計算"],"isPartOf":{"@id":"https://okinawa-goukaku.jp/#website"},"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"},"publisher":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","featureList":["沖縄県立高校59校の学校・学科検索","内申点の計算（165点満点）","志望校別の合格判定","成績を変えた場合の試算","2027年度の募集定員・比重の確認","入試までの残り日数と勉強時間の計算"],"isPartOf":{"@id":"https://okinawa-goukaku.jp/#website"},"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"},"publisher":{"@type":"EducationalOrganization","name":"JUKEN CAMP","url":"https://www.juken-camp.online/"}}
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -1617,6 +1636,20 @@ html[data-theme="light"] .mission-card .mission-code,html[data-theme="light"] .m
 .exam-guide{margin:14px 0;text-align:left;font-size:13px;color:var(--mid);line-height:1.8}
 .exam-guide summary{cursor:pointer;padding:10px 0;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
 .exam-guide p{padding:0 0 12px}
+.result-extra{border-top:1px solid var(--line);margin-top:12px;color:var(--mid);font-size:13px;line-height:1.65}
+.result-extra summary{color:var(--ink);cursor:pointer;font-weight:700;padding:13px 0 9px}
+.result-extra a{color:var(--ink);display:inline-block;padding:10px 0}
+.result-extra table{width:100%;border-collapse:collapse;margin:8px 0}
+.result-extra th,.result-extra td{text-align:right;padding:6px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.result-extra th:first-child,.result-extra td:first-child{text-align:left}
+.result-extra td:not(:first-child){white-space:nowrap}
+.trial-fields{display:flex;gap:10px;margin:10px 0}
+.trial-fields label{flex:1;min-width:0}
+.trial-fields input{display:block;width:100%;border:1px solid var(--line-lt);color:var(--ink);background:var(--panel-2);border-radius:10px;padding:9px;font-size:17px;margin-top:4px}
+#trialResult{display:block;color:var(--ink);font-weight:700;font-size:15px}
+#trialReset{color:var(--ink);background:var(--panel-2);border:1px solid var(--line-lt);border-radius:10px;min-height:42px;margin-top:10px;padding:0 14px;cursor:pointer;font:inherit}
+#shareSchool{appearance:auto;accent-color:var(--amber);width:17px;height:17px;vertical-align:middle}
+#reviewNotice{color:var(--amber);font-size:13px;margin-top:10px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://okinawa-goukaku.jp/#website","inLanguage":"ja","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/"}
@@ -1749,7 +1782,7 @@ html[data-theme="light"] .mission-card .mission-code,html[data-theme="light"] .m
             <details><summary>沖縄県立高校入試の内申点の計算方法は？</summary>
               <p>このシミュレーターでは、各学年の国語・数学・英語・理科・社会の評定に、音楽・美術・保健体育・技術家庭の評定を1.5倍して加えます。1学年55点、3年間で165点満点です。全教科が3なら、1年分は15＋18＝33点、3年分は99点です。</p></details>
             <details><summary>志望校の合格ラインはどう見る？</summary>
-              <p>高校名を「なは」「うらそえ」のように入力し、学科を選びます。結果のバーは自分の値、縦線は沖縄県統一プレ入試の追跡データに基づく80%合格基準です。内申点と偏差値は別の尺度です。それぞれの縦線までの差を確認してください。基準は合格最低点ではなく、合否を保証するものでもありません。</p></details>
+              <p>高校名を「なは」「うらそえ」のように入力し、学科を選びます。結果のバーは自分の値、縦線は沖縄県統一プレ入試の追跡データに基づく80%合格基準です。表示する割合は基準との差から独自に換算した目安で、実測の合格率ではありません。内申点と偏差値は別の尺度です。それぞれの縦線までの差を確認してください。基準は合格最低点ではなく、合否を保証するものでもありません。</p></details>
           </section>
           <nav class="jc-related-links" aria-label="JUKEN CAMP 関連サービス">
     <div class="jc-related-title">JUKEN CAMP 関連サービス</div>
@@ -1999,6 +2032,24 @@ html[data-theme="light"] .mission-card .mission-code,html[data-theme="light"] .m
             <span></span>
           </div>
           <div class="bd-refs" id="bdRefs"></div>
+          <p id="reviewNotice" hidden>参考判定です。この学科の追跡データは再確認が必要です。</p>
+          <details class="result-extra" id="trial">
+            <summary>点数を変えて試す</summary>
+            <p>空欄の項目は判定から外れます。試算は保存・共有されません。</p>
+            <div class="trial-fields">
+              <label>内申点（0〜165）<input id="trialNai" type="number" min="0" max="165" step="any" inputmode="decimal"></label>
+              <label><span id="trialLabel"></span><input id="trialDev" type="number" step="any" inputmode="decimal"></label>
+            </div>
+            <output id="trialResult" aria-live="polite"></output>
+            <button type="button" id="trialReset">元の点数に戻す</button>
+          </details>
+          <details class="result-extra" id="admissions">
+            <summary>2027年度の募集定員・比重</summary>
+            <p id="admissionsName"></p>
+            <table><thead><tr><th>募集区分</th><th>定員</th><th>比重</th></tr></thead><tbody id="courseRows"></tbody></table>
+            <p>一般選抜の比重は「調査書：学力検査等」です。判定には使用していません。年度によって学科名や募集区分が異なります。</p>
+            <a href="https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/041/122/09hijyu4.pdf" target="_blank" rel="noopener noreferrer">沖縄県の募集人員・比重一覧（PDF）↗</a>
+          </details>
           <div class="bd-source" id="bdSource"><b>判定データ：</b>沖縄県統一プレ入試 令和8年度入試（2026年3月）合否追跡調査</div>
         </div>
 
@@ -2015,7 +2066,7 @@ html[data-theme="light"] .mission-card .mission-code,html[data-theme="light"] .m
 
         <div class="card">
           <div class="card-h" style="text-align:center">SHARE / この結果をシェアする</div>
-          <div class="share-sub">友だちや保護者に結果を送ってみよう</div>
+          <div class="share-sub"><label><input type="checkbox" id="shareSchool"> 志望校・学科名も含める</label></div>
           <div class="share-btns">
             <button class="share-btn share-line" onclick="shareResult('line')">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
@@ -3568,6 +3619,7 @@ function runJudge(){
    スキャン演出：レーダー → カウントダウン → 結果
    ================================================================ */
 function playJudgeSequence(school,d,nai,dev,inputMeta){
+  if(fxReduced())return renderResult(school,d,nai,dev,inputMeta);
   const stage=document.getElementById("scanStage");
   const radar=document.getElementById("radarBox");
   const text=document.getElementById("scanText");
@@ -3632,14 +3684,11 @@ function achievementFor(overall,ng,dg,pct){
   return{code:"A",label:"A判定",sub:"合格圏",level:1,color:gi.ring,badge:"A-CLASS CLEAR"};
 }
 
-function renderResult(school,d,nai,dev,inputMeta){
-  go(4);
-  document.getElementById("resultScroll").scrollTop=0;
-
+function calculateVerdict(d,nai,dev){
   const ng=nai!==null?nGrade(nai,d.nai):null;
   const dg=dev!==null?dGrade(dev,d.dev):null;
   const overall=oGrade(ng,dg)||(dev!==null?dg:ng)||"C";
-  const gi=gInfo(overall);
+
 
   /* 合格可能性%は入力値と基準の差分(margin)からpassProbで連続計算する。
      内申差は DEV_PER_NAISHIN で偏差値スケールに換算し、
@@ -3654,6 +3703,109 @@ function renderResult(school,d,nai,dev,inputMeta){
   const pct=passProb(margin);
   const achievement=achievementFor(overall,ng,dg,pct);
 
+  return {ng,dg,overall,pct,achievement};
+}
+// 令和9年度の県公表資料。判定基準とは別に学校ごとに表示。
+const admissions2027={
+  "開邦":[["学術探究科", 200, 4], ["芸術科（音楽）", 20, 4], ["芸術科（美術）", 20, 4]],
+  "那覇国際":[["普通科", 320, 4], ["国際科", 40, 4]],
+  "那覇":[["普通科", 400, 4.5]],
+  "首里":[["普通科", 360, 4], ["染織デザイン科", 40, 5]],
+  "首里東":[["普通科", 240, 4.5]],
+  "那覇西":[["普通科", 240, 5], ["国際人文科", 80, 5], ["体育科", 40, 5]],
+  "小禄":[["普通科（普通）", 280, 5], ["普通科（芸術教養）", 40, 5], ["普通科（情報ビジネス）", 40, 5]],
+  "真和志":[["総合学科（みらいデザイン）", 120, 5], ["総合学科（クリエイティブアーツ）", 40, 5], ["みらい福祉", 40, 5]],
+  "泊":[["普通科（午前部・定時制）", 120, 5], ["普通科（夜間部・定時制）", 40, 5]],
+  "豊見城":[["普通科", 320, 5]],
+  "豊見城南":[["普通科（普通）", 120, 5], ["普通科（特進）", 40, 5]],
+  "南風原":[["普通科（普通総合）", 200, 5], ["普通科（郷土文化）", 40, 5], ["普通科（教養ビジネス）", 80, 5]],
+  "那覇商業":[["商業科", 200, 5], ["情報処理科", 80, 5], ["国際経済科", 40, 5]],
+  "南部商業":[["流通クリエイト科", 40, 5], ["デジタルクリエイト科", 40, 5], ["オフィスクリエイト科", 40, 5], ["観光クリエイト科", 40, 5]],
+  "那覇工業":[["機械科", 40, 5], ["自動車科", 40, 5], ["電気科", 80, 5], ["グラフィックアーツ科", 40, 5], ["服飾デザイン科", 40, 5], ["機械科（定時制）", 40, 5], ["電気科（定時制）", 40, 5]],
+  "沖縄工業":[["情報電子科", 80, 5], ["電子機械科", 80, 5], ["建築科", 40, 5], ["土木科", 40, 5], ["工業化学科", 40, 5], ["生活情報科", 40, 5]],
+  "球陽":[["文理探究科", 280, 4]],
+  "普天間":[["普通科", 360, 4.5]],
+  "宜野湾":[["普通科（普通）", 160, 5], ["普通科（情報処理）", 40, 5], ["普通科（スポーツ・健康）", 40, 5]],
+  "浦添":[["普通科", 360, 5]],
+  "陽明":[["総合学科", 240, 5]],
+  "西原":[["普通科（健康科学）", 40, 5], ["普通科（文理）", 280, 5]],
+  "北中城":[["普通科", 280, 5]],
+  "北谷":[["普通科", 280, 5]],
+  "浦添商業":[["企業システム科", 160, 5], ["ITビジネス科", 40, 5], ["国際観光科", 80, 5]],
+  "中部商業":[["総合ビジネス科", 120, 5], ["情報ビジネス科", 80, 5], ["国際ビジネス科", 40, 5], ["生涯スポーツ科", 40, 5]],
+  "浦添工業":[["調理科", 40, 5], ["デザイン科", 80, 5], ["情報技術科", 80, 5], ["インテリア科", 40, 5], ["建築科", 40, 5]],
+  "辺土名":[["普通科", 40, 5], ["自然環境科", 40, 5]],
+  "北山":[["普通科", 80, 5], ["理数科", 40, 5]],
+  "本部":[["普通科（進学・情報）", 40, 5], ["普通科（スポーツ・保育福祉）", 40, 5]],
+  "名護":[["普通科", 240, 4.5], ["フロンティア科", 80, 4.5]],
+  "宜野座":[["普通科", 120, 5]],
+  "北部農林":[["アグリテクノ科", 40, 5], ["地域資源デザイン科", 40, 5], ["食品クリエイト科", 40, 5], ["ライフ創造科", 40, 5], ["農業科（定時制）", 40, 5]],
+  "名護商工":[["工業技術科（機械）", 20, 5], ["工業技術科（電気）", 20, 5], ["建築科", 40, 5], ["総合情報科", 40, 5], ["商業科", 40, 5], ["地域産業科", 40, 5]],
+  "石川":[["普通科", 160, 5]],
+  "前原":[["普通科（文理）", 240, 5], ["普通科（英語）", 40, 5], ["普通科（総合スポーツ）", 40, 5]],
+  "与勝":[["普通科", 160, 5]],
+  "読谷":[["普通科", 320, 4.5]],
+  "嘉手納":[["総合学科（ドリームデザイン）", 185, 5], ["総合学科（キャリアアップ）", 15, 5]],
+  "具志川":[["普通科", 240, 4.5]],
+  "美里":[["普通科", 200, 5]],
+  "コザ":[["普通科", 360, 4.5], ["商業科（定時制）", 40, 5]],
+  "中部農林":[["熱帯資源科", 40, 5], ["園芸科学科", 40, 5], ["食品科学科", 40, 5], ["造園科", 40, 5], ["福祉科", 40, 5], ["農業科（定時制）", 40, 5]],
+  "美来工科":[["機械システム科", 80, 5], ["自動車工学科", 40, 5], ["電子システム科", 80, 5], ["土木工学科", 40, 5], ["ITシステム科", 40, 5], ["コンピュータデザイン科", 40, 5]],
+  "美里工業":[["機械科", 80, 5], ["電気科", 80, 5], ["建築科", 40, 5], ["設備工業科", 40, 5], ["調理科", 40, 5]],
+  "具志川商業":[["リゾート観光科", 40, 5], ["オフィスビジネス科", 40, 5], ["ビジネスマルチメディア科", 40, 5], ["情報システム科", 80, 5]],
+  "向陽":[["普通科", 80, 4], ["理数科", 80, 4], ["国際文科", 80, 4]],
+  "知念":[["普通科", 320, 4.5]],
+  "糸満":[["普通科", 320, 5]],
+  "久米島":[["普通科", 80, 5], ["園芸科", 40, 5]],
+  "南部農林":[["食料生産科", 40, 5], ["生物資源科", 40, 5], ["食品加工科", 40, 5], ["環境創造科", 40, 5], ["生活デザイン科", 40, 5]],
+  "南部工業":[["機械科", 40, 5], ["電気科", 40, 5], ["建築設備科（建築デザイン）", 20, 5], ["建築設備科（設備工学）", 20, 5]],
+  "沖縄水産":[["海洋技術科", 40, 5], ["海洋サイエンス科", 40, 5], ["総合学科", 160, 5]],
+  "宮古":[["普通科", 160, 4.5], ["文理探究科", 80, 4.5]],
+  "八重山":[["普通科", 240, 5]],
+  "八重山農林":[["アグリフード科", 40, 5], ["グリーンライフ科", 40, 5], ["フードプロデュース科", 40, 5], ["ライフスキル科", 40, 5]],
+  "宮古工業":[["自動車機械システム科", 40, 5], ["電気情報科", 40, 5], ["生活情報科", 40, 5]],
+  "八重山商工":[["機械電気科（機械）", 20, 5], ["機械電気科（電気）", 20, 5], ["情報技術科", 40, 5], ["商業科（会計システム）", 30, 5], ["商業科（情報ビジネス）", 30, 5], ["商業科（観光）", 20, 5], ["商業科（定時制）", 40, 5]],
+  "宮古総合実業":[["生物生産科", 40, 5], ["食と環境科（フードクリエイト）", 20, 5], ["食と環境科（環境クリエイト）", 20, 5], ["生活福祉科", 40, 5], ["海洋科学科", 40, 5], ["商業科", 40, 5]]
+};
+function setupResultExtras(school,d,nai,dev,meta){
+  const el=id=>document.getElementById(id);
+  el("shareSchool").checked=false;
+  el("reviewNotice").hidden=!d.trackingReviewRequired;
+  el("admissions").open=false;
+  const name=school.name.replace("（定）","");
+  el("admissionsName").textContent=name+"高校";
+  const rows=el("courseRows");
+  rows.replaceChildren();
+  for(const [dept,capacity,weight] of admissions2027[name]){
+    const tr=rows.insertRow();
+    for(const value of [dept,capacity+"人",weight+"："+(10-weight)])tr.insertCell().textContent=value;
+  }
+  el("trial").open=false;
+  const a=el("trialNai"),b=el("trialDev"),out=el("trialResult");
+  const score=meta?.mode==="score"&&(meta.score!=null||dev==null);
+  b.min=score?0:20;b.max=score?300:80;
+  el("trialLabel").textContent=score?"5教科（0〜300）":"偏差値（20〜80）";
+  function update(){
+    if(!a.validity.valid||!b.validity.valid){out.textContent="範囲内の数値を入力してください";return}
+    if(!a.value&&!b.value){out.textContent="どちらかを入力してください";return}
+    const value=b.value?(score?score2dev(+b.value):+b.value):null;
+    const result=calculateVerdict(d,a.value?+a.value:null,value);
+    out.textContent="試算　"+result.achievement.label+"　目安 "+result.pct+"%"+(score&&value!==null?"（換算偏差値 "+value+"）":"");
+  }
+  function reset(){
+    a.value=nai??"";b.value=(score?meta.score:dev)??"";update();
+  }
+  a.oninput=b.oninput=update;
+  el("trialReset").onclick=reset;
+  reset();
+}
+function renderResult(school,d,nai,dev,inputMeta){
+  go(4);
+  document.getElementById("resultScroll").scrollTop=0;
+
+  const {ng,dg,overall,pct,achievement}=calculateVerdict(d,nai,dev);
+  const gi=gInfo(overall);
+  setupResultExtras(school,d,nai,dev,inputMeta);
   /* 結果をグローバルに保持（シェア機能から参照） */
   window.__lastResult={
     school,pct,overall:achievement.code,label:achievement.label,color:achievement.color,nai,dev,
@@ -3683,7 +3835,7 @@ function renderResult(school,d,nai,dev,inputMeta){
   card.style.setProperty("--vcol",achievement.color);
   card.style.setProperty("--vglow",achievement.level===3?"rgba(254,240,138,.27)":achievement.color+"33");
 
-  document.getElementById("rSchoolTag").textContent=school.name+"高校 "+school.dept+(d.dummy?"（参考値）":"");
+  document.getElementById("rSchoolTag").textContent=school.name+"高校 "+school.dept+(d.dummy||d.trackingReviewRequired?"（参考値）":"");
   document.getElementById("achievementBadge").textContent=achievement.badge;
   document.getElementById("rLabel").textContent=achievement.label;
   document.getElementById("rSub").textContent=achievement.sub;
@@ -3723,9 +3875,10 @@ function renderResult(school,d,nai,dev,inputMeta){
   const pctNumEl=document.getElementById("rPctNum");
   pctNumEl.style.color=achievement.color;
   pctNumEl.textContent="0%";
-  setTimeout(()=>{
-    animatePct(pctNumEl,fill,CIRC,pct);
-  },350);
+  if(fxReduced()){
+    pctNumEl.textContent=pct+"%";
+    fill.style.strokeDashoffset=CIRC*(1-pct/100);
+  }else setTimeout(()=>animatePct(pctNumEl,fill,CIRC,pct),350);
 
   /* breakdown：色はGRADE_DEFのring値を単一ソースとして使う */
   const formatGrade=(g)=>g?'<span style="color:'+gInfo(g).ring+'">'+g+'判定</span>':'<span style="color:var(--soft)">—</span>';
@@ -3902,7 +4055,8 @@ async function shareApp(button){
 function shareResult(kind){
   const r=window.__lastResult;
   if(!r){return}
-  const text="【沖縄県立高校入試 合格判定】\n"+r.school.name+"高校 "+r.school.dept+"\n判定："+r.label+"（合格可能性 "+r.pct+"%の目安）\n\n沖縄県立高校入試 合格判定シミュレーターで診断してみましょう";
+  const schoolLine=document.getElementById("shareSchool").checked?r.school.name+"高校 "+r.school.dept+"\n":"";
+  const text="【沖縄県立高校入試 合格判定】\n"+schoolLine+"判定："+r.label+"（合格可能性 "+r.pct+"%の目安）\n\n沖縄県立高校入試 合格判定シミュレーターで診断してみましょう";
   const url="https://okinawa-goukaku.jp/";
 
   if(kind==="line"){
@@ -3944,14 +4098,7 @@ function readSavedTargetResult(){
     const nai=saved.nai==null?null:Number(saved.nai);
     const dev=saved.dev==null?null:Number(saved.dev);
     if(nai===null&&dev===null)return null;
-    const ng=nai!==null?nGrade(nai,d.nai):null;
-    const dg=dev!==null?dGrade(dev,d.dev):null;
-    const overall=oGrade(ng,dg)||(dev!==null?dg:ng)||"C";
-    const naiMargin=nai!==null?(nai-d.nai)/DEV_PER_NAISHIN:null;
-    const devMargin=dev!==null?dev-d.dev:null;
-    const margin=naiMargin!==null&&devMargin!==null?(naiMargin+devMargin)/2:(devMargin!==null?devMargin:(naiMargin!==null?naiMargin:0));
-    const pct=passProb(margin);
-    const achievement=achievementFor(overall,ng,dg,pct);
+    const {ng,dg,pct,achievement}=calculateVerdict(d,nai,dev);
     const updated={...saved,
       schoolName:school.name,dept:school.dept,pct,overall:achievement.code,label:achievement.label,color:achievement.color,
       naiGrade:ng,devGrade:dg,
@@ -4683,6 +4830,9 @@ document.addEventListener("visibilitychange",()=>{
   if(!document.hidden)refreshSavedMissionsForNewDay();
 });
 window.addEventListener("focus",refreshSavedMissionsForNewDay);
+window.addEventListener("storage",event=>{
+  if(scene===0&&[TARGET_RESULT_KEY,TIME_MISSIONS_KEY,null].includes(event.key))renderSavedMissions();
+});
 function bindMissionCardLongPress(card,button,id,name,actions){
   let deleteTimer=null,feedbackTimer=null,longPressed=false,startX=0,startY=0;
   const cancel=()=>{
@@ -5176,6 +5326,7 @@ function runTimeScan(){
     return;
   }
   window.__lastTimeResult=result;
+  if(fxReduced()){go(6);renderTimeResult(result);return}
   const stage=document.getElementById("timeScanStage");
   const text=document.getElementById("timeScanText");
   const messages=["目標日までの日数を計測しています","平日と土日祝を仕分けています","入力した時間を合計しています","各項目への配分を計算しています"];
