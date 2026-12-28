@@ -105,8 +105,8 @@ html{
   --line:#27314f;
   --line-lt:#333f63;
   --ink:#eef2ff;
-  --mid:#9aa6c8;
-  --soft:#5d6a8e;
+  --mid:#b5c1dc;
+  --soft:#99a8c8;
   --amber:#ffb84d;
   --amber-deep:#e89a2a;
   --amber-glow:rgba(255,184,77,.22);
@@ -127,7 +127,7 @@ html[data-theme="light"]{
   --line-lt:#bcc9dc;
   --ink:#1d2940;
   --mid:#586780;
-  --soft:#8b98ad;
+  --soft:#596981;
   --amber:#ee729d;
   --amber-deep:#d94f82;
   --amber-glow:rgba(238,114,157,.18);
@@ -1578,6 +1578,30 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .jc-related-class{margin-top:4px}
 .jc-related-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .jc-related-links{color:var(--mid);border-top-color:var(--soft)}
+/* 保存済みの目標と判定を同じ配置で読みやすくする */
+html[data-theme="light"] .mission-card .fixed-judgments .mission-target-metric-top b{color:color-mix(in srgb,var(--grade-color,var(--mid)) 46%,#101828)}
+html[data-theme="light"] .mission-card .mission-code,html[data-theme="light"] .mission-card.exam-combined .mission-status-chip{color:color-mix(in srgb,var(--mission) 40%,#101828)}
+.mission-card.exam-combined .mission-code-row{justify-content:flex-start}
+.mission-card.exam-combined .mission-status-chip{font-size:8px}
+.mission-card .mission-stat-group .mission-date,.mission-card .mission-stat-label,
+.mission-card .fixed-judgments .mission-target-gap{color:var(--mid)}
+.mission-card .fixed-judgments .mission-target-gap{font-size:8px}
+.mission-card .fixed-judgments .mission-target-metric-top{font-size:9px;color:var(--mid)}
+.hub-scroll.has-saved .choice-btn{min-height:42px;font-size:11px}
+.hub-scroll.has-saved .choice-code{font-size:8px}
+.area-tab{min-height:40px}
+.sr-dept{font-size:12px;color:var(--mid)}
+.hub-lead,.choice-desc,.bd-name{font-size:13px}
+.bd-diff,.bd-ref{font-size:12px}
+.bd-source{font-size:11px}
+.scan-choice{border-color:color-mix(in srgb,var(--choice) 30%,var(--line))}
+.school-row:focus-visible,.area-tab:focus-visible,.choice-btn:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+@media(min-width:375px){
+  .mission-card .fixed-judgments .mission-target-gap{font-size:9px}
+  .mission-card .fixed-judgments .mission-target-gap strong{font-size:11px}
+  .mission-card .fixed-judgments .mission-target-metric-top{font-size:10px}
+  .hub-scroll.has-saved .choice-btn{font-size:12px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://okinawa-goukaku.jp/#website","inLanguage":"ja","name":"沖縄県立高校入試 合格判定シミュレーター","url":"https://okinawa-goukaku.jp/"}
@@ -2815,17 +2839,21 @@ function dockAction(){
    ================================================================ */
 function switchArea(area,btn){
   currentArea=area;
-  document.querySelectorAll(".area-tab").forEach(b=>b.classList.remove("on"));
-  btn.classList.add("on");
   renderSchools();
 }
 function renderSchools(){
+  document.querySelectorAll(".area-tab").forEach(b=>{
+    const active=b.dataset.area===currentArea;
+    b.classList.toggle("on",active);
+    b.setAttribute("aria-pressed",String(active));
+  });
   const wrap=document.getElementById("schoolList");
   wrap.innerHTML="";
   SCHOOLS.filter(s=>s.area===currentArea).forEach(s=>{
     const available=hasCurrentCriteria(s);
     const b=document.createElement("button");
     b.className="school-row"+(s.id===selectedId?" on":"");
+    b.setAttribute("aria-pressed",String(s.id===selectedId));
     b.disabled=!available;
     b.setAttribute("aria-disabled",String(!available));
     b.innerHTML='<span class="sr-dot"></span>'
@@ -3716,7 +3744,6 @@ function openSavedTargetResult(){
   if(!school){toast("保存した学校データを開けませんでした");return}
   if(!hasCurrentCriteria(school)){toast("この学科は2026年度の判定基準が未収録です。");return}
   selectedId=school.id;currentArea=school.area;
-  document.querySelectorAll(".area-tab").forEach(btn=>btn.classList.toggle("on",btn.dataset.area===school.area));
   renderSchools();
   document.getElementById("naishinInput").value=saved.nai==null?"":saved.nai;
   document.getElementById("naishinSlider").value=saved.nai==null?0:saved.nai;
@@ -3776,9 +3803,6 @@ function selectAndJudge(id){
   const s=SCHOOLS.find(x=>x.id===id);
   if(!s||!hasCurrentCriteria(s)){toast("この学科は2026年度の判定基準が未収録です。");return}
   currentArea=s.area;
-  document.querySelectorAll(".area-tab").forEach(b=>{
-    b.classList.toggle("on",b.dataset.area===s.area);
-  });
   renderSchools();
   updateDock();
   runJudge();
