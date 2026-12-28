@@ -66,7 +66,7 @@ const html = source
   )
   .replace(/\/\/ 選択されているテーマ[\s\S]*?document.head.append\(artwork\);/, '')
   .replace(
-    /<link rel="preload"[\s\S]*?src="scripts\/app\.js"><\/script>/,
+    /<link rel="(?:preload|stylesheet)"[\s\S]*?src="scripts\/app\.js"><\/script>/,
     () => `<style>${css}</style>\n<style media="print">${paper}</style>`
   )
   .replace('content="index,follow"', 'content="noindex,nofollow"')

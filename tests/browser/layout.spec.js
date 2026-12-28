@@ -124,3 +124,32 @@ test('狭い画面・横向き・教室のPCで横はみ出しや重なる操作
   await verify('時間結果');
   expect(warnings).toEqual([]);
 });
+
+test('専用フォントが届かない間もホームの文字が収まり、登録なしで判定に進める', async ({ page, app }) => {
+  const { loc, click, scene } = app;
+  const blocked = [];
+  await page.route('**/*.woff2', (route) => {
+    blocked.push(route.request().url());
+    return route.abort();
+  });
+  await page.reload();
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [1366, 768],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(loc('#startJudge')).toBeInViewport();
+    const clipped = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('h1, .scan-choice h2, .choice-btn, #countValue'))
+        .filter((node) => node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 1)
+        .map((node) => node.innerText)
+    );
+    expect(clipped, '端末のフォントに切り替えたときの表示幅 ' + width).toEqual([]);
+  }
+  expect(blocked.some((url) => url.endsWith('/fonts/heading.woff2'))).toBe(true);
+  await click('#startJudge');
+  await scene('school');
+  await expect(loc('#schoolSearch')).toBeVisible();
+});

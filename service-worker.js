@@ -1,6 +1,6 @@
 // 変更時は npm run cache:update で公開ファイル全体のバージョンを更新する。
 const PREFIX = 'okinawa-goukaku-pwa-';
-const RELEASE = 'v3-62d30aa18b3e5bae';
+const RELEASE = 'v3-4cd0641a8aa8ceb9';
 const VERSION = PREFIX + RELEASE;
 const CORE = [
   '/index.html',
