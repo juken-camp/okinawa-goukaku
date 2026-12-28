@@ -1,0 +1,17 @@
+{
+  "name": "okinawa-goukaku",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "npm run standalone && playwright test",
+    "cache:update": "node tools/cache-version.mjs --write",
+    "standalone": "node tools/standalone.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2"
+  }
+}

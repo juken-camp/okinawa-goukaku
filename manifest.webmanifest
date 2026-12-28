@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "沖縄県立高校入試 合格判定シミュレーター",
-  "short_name": "沖縄合格判定",
+  "name": "絶対合格｜沖縄県立高校入試 合格判定シミュレーター",
+  "short_name": "絶対合格",
   "description": "内申点・偏差値・志望校から、沖縄県立高校入試の合格可能性を確認できる無料シミュレーター。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#091329",
+  "theme_color": "#091329",
   "lang": "ja",
   "dir": "ltr",
   "categories": [
@@ -17,19 +17,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/pwa-zettai-goukaku-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/pwa-zettai-goukaku-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable-512.png",
+      "src": "/pwa-zettai-goukaku-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

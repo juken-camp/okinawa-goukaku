@@ -2,16 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QB9X0232K7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QB9X0232K7');
-</script>
+<script defer src="scripts/analytics.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#091329">
 <title>プライバシーポリシー｜沖縄県立高校入試 合格判定シミュレーター</title>
 <meta name="description" content="沖縄県立高校入試 合格判定シミュレーターのプライバシーポリシーです。アクセス解析、Cookie、入力情報の取扱いについて説明します。">
 <meta name="robots" content="index,follow">
@@ -21,182 +14,57 @@
 <meta property="og:title" content="プライバシーポリシー｜沖縄県立高校入試 合格判定シミュレーター">
 <meta property="og:description" content="アクセス解析、Cookie、入力情報の取扱いについて説明します。">
 <meta property="og:url" content="https://okinawa-goukaku.jp/privacy.html">
-<meta property="og:image" content="https://okinawa-goukaku.jp/og-image.png">
-<meta property="og:image:secure_url" content="https://okinawa-goukaku.jp/og-image.png">
+<meta property="og:image" content="https://okinawa-goukaku.jp/og-okinawa-goukaku-1200x630.png">
+<meta property="og:image:secure_url" content="https://okinawa-goukaku.jp/og-okinawa-goukaku-1200x630.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1731">
-<meta property="og:image:height" content="909">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="沖縄県立高校入試 合格判定シミュレーター">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://okinawa-goukaku.jp/og-image.png">
+<meta name="twitter:image" content="https://okinawa-goukaku.jp/og-okinawa-goukaku-1200x630.png">
 
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="64x64">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-zettai-goukaku.png">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap');
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  font-family:'Inter','Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif;
-  color:#0a0a0a;
-  background:#fff;
-  font-size:15px;
-  line-height:1.85;
-  -webkit-font-smoothing:antialiased;
-}
-:root{
-  --accent:#4f46e5;
-  --accent-dark:#3730a3;
-  --accent-light:#eef2ff;
-  --ink:#0a0a0a;
-  --ink-mid:#525252;
-  --ink-soft:#737373;
-  --border:#e5e5e5;
-  --border-soft:#f0f0f0;
-  --bg-soft:#fafafa;
-}
-.header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  height:56px;
-  padding:0 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:rgba(255,255,255,.9);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--border-soft);
-}
-.brand{
-  color:var(--ink);
-  text-decoration:none;
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:-.02em;
-}
-.back{
-  color:var(--ink-mid);
-  text-decoration:none;
-  font-size:12px;
-  font-weight:600;
-  padding:7px 11px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:#fff;
-}
-.back:hover{color:var(--accent);border-color:#c7d2fe}
-.hero{
-  padding:68px 20px 54px;
-  text-align:center;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% -10%,rgba(79,70,229,.08),transparent 70%),
-    #fff;
-  border-bottom:1px solid var(--border-soft);
-}
-.hero-inner{max-width:700px;margin:0 auto}
-.eyebrow{
-  display:inline-flex;
-  padding:6px 10px;
-  margin-bottom:18px;
-  border-radius:999px;
-  background:var(--accent-light);
-  color:var(--accent-dark);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.08em;
-}
-h1{
-  margin:0 0 14px;
-  font-size:clamp(28px,6vw,42px);
-  line-height:1.25;
-  letter-spacing:-.035em;
-}
-.hero p{
-  margin:0;
-  color:var(--ink-soft);
-  font-size:14px;
-}
-main{
-  width:min(760px,calc(100% - 32px));
-  margin:0 auto;
-  padding:46px 0 72px;
-}
-.notice{
-  margin-bottom:32px;
-  padding:18px 20px;
-  background:var(--accent-light);
-  border:1px solid #e0e7ff;
-  border-radius:14px;
-  color:var(--accent-dark);
-  font-size:13px;
-}
-section{
-  padding:0 0 30px;
-  margin:0 0 30px;
-  border-bottom:1px solid var(--border-soft);
-}
-section:last-of-type{border-bottom:none}
-h2{
-  margin:0 0 12px;
-  font-size:19px;
-  line-height:1.45;
-  letter-spacing:-.02em;
-}
-p{margin:0 0 13px;color:var(--ink-mid)}
-ul{margin:10px 0 0;padding-left:1.3em;color:var(--ink-mid)}
-li{margin:5px 0}
-a{color:var(--accent-dark);text-underline-offset:3px}
-.note{
-  margin-top:14px;
-  padding:14px 16px;
-  background:var(--bg-soft);
-  border:1px solid var(--border);
-  border-radius:12px;
-  color:var(--ink-soft);
-  font-size:12px;
-}
-.date{
-  margin-top:36px;
-  color:var(--ink-soft);
-  font-size:12px;
-  text-align:right;
-}
-footer{
-  padding:30px 20px;
-  border-top:1px solid var(--border-soft);
-  text-align:center;
-}
-.footer-title{font-size:13px;font-weight:700;margin-bottom:7px}
-.footer-text{font-size:11px;color:var(--ink-soft);line-height:1.8}
-</style>
+  <script>
+    try {
+      if (['light','bloom'].includes(localStorage.getItem('appThemeV1'))) {
+        document.documentElement.dataset.theme='light';
+        document.querySelector('meta[name="theme-color"]').content='#f2f7fe';
+      }
+    } catch {}
+  </script>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/privacy.css">
 </head>
 <body>
-<header class="header">
-  <a class="brand" href="/">沖縄県立高校 合格判定シミュレーター</a>
-  <a class="back" href="/">サイトへ戻る</a>
+<header class="site-head">
+  <div class="page-width head-inner">
+      <a class="brand" href="/" aria-label="絶対合格 by JUKEN CAMP ホームへ">
+        <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke-linecap="round">
+          <circle cx="22" cy="22" r="19.5" stroke="var(--cyan)" stroke-width="2.4" stroke-dasharray="55 6" transform="rotate(9 22 22)"/>
+          <path d="M8.7 22a13.3 13.3 0 1 1 4 9.5" stroke="var(--gold)" stroke-width="2.6"/>
+          <circle cx="31.7" cy="13" r="3.6" fill="var(--gold)"/>
+          <circle cx="12.7" cy="31.5" r="3.6" fill="var(--cyan)"/>
+          <path d="M22 13.5c1.2 5.9 2.6 7.3 8.5 8.5-5.9 1.2-7.3 2.6-8.5 8.5C20.8 24.6 19.4 23.2 13.5 22c5.9-1.2 7.3-2.6 8.5-8.5Z" fill="currentColor"/>
+        </svg>
+        <strong>絶対合格</strong><span>by <b>JUKEN CAMP</b></span>
+      </a>
+      <a class="text-action" href="/">シミュレーターへ</a>
+  </div>
 </header>
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">PRIVACY POLICY</div>
+<main class="work">
+  <header>
+    <p>沖縄県立高校入試 合格判定シミュレーター</p>
     <h1>プライバシーポリシー</h1>
-    <p>当サイトにおけるアクセス情報および入力情報の取扱いについて説明します。</p>
-  </div>
-</div>
-
-<main>
-  <div class="notice">
-    当サイトの現在の仕様では、合格判定のために入力した学校、内申点、評定、偏差値、点数などは、利用者の端末内で計算され、運営者のサーバーには送信・保存されません。
-  </div>
+  </header>
+  <p class="panel">
+    志望校や成績、目標は端末内で計算します。保存を選ぶと、このブラウザだけに残ります。共用端末では保存を控え、保存した内容はホームの「管理」から削除してください。
+  </p>
 
   <section>
     <h2>1．基本方針</h2>
@@ -206,12 +74,23 @@ footer{
   </section>
 
   <section>
-    <h2>2．合格判定で入力する情報</h2>
+    <h2>2．合格判定・時間計算で入力する情報</h2>
     <p>
-      当サイトでは、志望校、内申点、各教科の評定、偏差値、5教科の点数などを入力して合格可能性を判定できます。
+      当サイトでは、志望校、内申点、各教科の評定、偏差値、5教科の点数などを入力して合格可能性を判定できます。また、目標の名前、日付、学習時間などを入力して残り時間を試算できます。
     </p>
     <p>
       現在の仕様では、これらの入力内容および判定結果はブラウザ上で処理され、運営者のサーバーへ送信・保存されません。また、個別の入力値をGoogle Analyticsのイベントとして送信する設定も行っていません。
+    </p>
+    <h3>このブラウザに保存される情報</h3>
+    <p>
+      「保存」を選んだ判定は直近の1件を保存します。学校、学科、内申点の合計、学力の入力値、判定結果、保存日時などが含まれます。教科別の評定は保存しません。時間計算では、保存した目標名、日程、学年、時間や配分などの設定を保存します。
+    </p>
+    <p>
+      保存先は端末内のブラウザのローカルストレージです。表示モードや効果音の設定もここに記録します。オフラインで利用するために、サイトの表示と計算に必要な公開ファイルをブラウザがキャッシュすることがあります。端末間の同期や復元機能はありません。ブラウザのサイトデータを消すと、保存した内容も消えます。
+    </p>
+    <h3>結果を共有する場合</h3>
+    <p>
+      共有を操作した場合、プレビューの文面が選んだ外部サービスや端末の共有機能などに渡ります。学校名・学科は初期設定では含みません。共有前に文面と送り先を確認してください。印刷やクリップボードの利用後は内容の取扱いにもご注意ください。
     </p>
     <div class="note">
       サイト機能の変更により取扱いが変わる場合は、本ポリシーを更新し、必要に応じてサイト上でお知らせします。
@@ -225,6 +104,9 @@ footer{
     </p>
     <p>
       Google Analyticsは、Cookieその他の技術を使用して、閲覧したページ、利用端末、ブラウザ、参照元、おおよその地域などの利用情報を収集する場合があります。収集された情報はGoogleの方針に基づいて管理・処理されます。
+    </p>
+    <p>
+      どこで操作に迷いやすいかを把握するため、判定の開始、志望校の選択、結果の表示、比較・試算、保存や再利用、時間計算の利用などの操作をイベントとして計測します。学校名、検索語、成績、判定結果、目標名や日付をこれらのイベントに含めません。
     </p>
     <ul>
       <li><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a></li>
@@ -261,7 +143,7 @@ footer{
   <section>
     <h2>7．外部サイトへのリンク</h2>
     <p>
-      当サイトには、沖縄県教育委員会、各高校、JUKEN CAMP、Googleその他の外部サイトへのリンクが含まれる場合があります。リンク先における情報の取扱いについては、各サイトのプライバシーポリシーをご確認ください。
+      当サイトには、沖縄県教育委員会、各高校の公式サイト（学校公式noteを含む）、JUKEN CAMP、Googleその他の外部サイトへのリンクが含まれる場合があります。リンク先における情報の取扱いについては、各サイトのプライバシーポリシーをご確認ください。
     </p>
   </section>
 
@@ -285,20 +167,21 @@ footer{
       本ポリシーや当サイトに関するお問い合わせは、運営者であるJUKEN CAMPの公式サイトからお願いいたします。
     </p>
     <p>
-      運営者：JUKEN CAMP（受験キャンプ）<br>
-      公式サイト：<a href="https://www.juken-camp.online/" target="_blank" rel="noopener">https://www.juken-camp.online/</a>
+      運営者　JUKEN CAMP（受験キャンプ）<br>
+      公式サイト　<a href="https://www.juken-camp.online/" target="_blank" rel="noopener">https://www.juken-camp.online/</a>
     </p>
   </section>
 
   <div class="date">
-    制定日：2026年7月7日
+    制定日　2026年7月7日<br>
+    改定日　2026年12月28日
   </div>
 </main>
 
 <footer>
-  <div class="footer-title">沖縄県立高校入試 合格判定シミュレーター</div>
+  <a href="/" class="text-action">合格判定シミュレーターに戻る</a>
   <div class="footer-text">
-    運営：JUKEN CAMP（受験キャンプ）<br>
+    運営　JUKEN CAMP（受験キャンプ）<br>
     © 2026 JUKEN CAMP. All rights reserved.
   </div>
 </footer>
